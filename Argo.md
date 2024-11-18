@@ -1,11 +1,11 @@
 # Products
 
-* Argo CD
-* Argo Workflows
-* Argo Rollouts
-* Argo Events
+* Argo CD (Declarative continuous delivery with a fully-loaded UI)
+* Argo Workflows (Kubernetes-native workflow execution engine supporting DAG and step-based workflows)
+* Argo Rollouts (Advanced Kubernetes deployment strategies such as Canary and Blue-Green made easy)
+* Argo Events (Event based dependency management for Kubernetes)
 
-## Argo Workflows (workflow execution engine)
+## Argo Workflows 
 
 * Install with helm
 ```bash
@@ -39,4 +39,6 @@ kubectl -n argo port-forward --address 0.0.0.0 svc/argo-server 2746:2746 > /dev/
 ```bash
 kubectl create namespace argocd
 kubectl apply -n argocd -f https://raw.githubusercontent.com/argoproj/argo-cd/stable/manifests/install.yaml
+
+curl -L -k https://raw.githubusercontent.com/argoproj/argo-cd/stable/manifests/install.yaml -o argocd.yaml
 ```
