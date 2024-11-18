@@ -5,11 +5,16 @@
 * Argo Rollouts
 * Argo Events
 
-## Argo Workflows
+## Argo Workflows (workflow execution engine)
 
-* workflow execution engine
+* Install with helm
+```bash
+helm repo add argo https://argoproj.github.io/argo-helm
+helm repo update
+helm install argo argo/argo-workflows   --namespace argo   --create-namespace   --set workflow.serviceAccount.create=true
+```
 
-* Install
+* Install vanilla
 ```bash
 kubectl create ns argo
 
@@ -19,6 +24,7 @@ kubectl apply -n argo -f https://github.com/argoproj/argo-workflows/releases/dow
 curl -L -k  https://github.com/argoproj/argo-workflows/releases/download/v3.5.12/install.yaml  -o workflow.yaml
 
 # expose argo-server
+kubectl -n argo get services -o wide | grep argo-argo-workflows-server
 kubectl -n argo port-forward --address 0.0.0.0 svc/argo-server 2746:2746 > /dev/null &
 ```
 
