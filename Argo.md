@@ -44,8 +44,12 @@ curl -L -k https://raw.githubusercontent.com/argoproj/argo-cd/stable/manifests/i
 
 # auth password secret
 kubectl -n argocd get secrets argocd-redis -ojsonpath="{.data.auth}" | base64 -d
+# get admin secret
+kubectl -n argocd get secrets argocd-initial-admin-secret -ojsonpath="{.data.password}" | base64 -d 
 
 # expose argocd-server
 kubectl port-forward svc/argocd-server -n argocd 8080:443
+
+
 ```
 * Install argocd [CLI](https://argo-cd.readthedocs.io/en/stable/cli_installation/)
