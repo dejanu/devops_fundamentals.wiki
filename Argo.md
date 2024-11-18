@@ -42,6 +42,9 @@ kubectl apply -n argocd -f https://raw.githubusercontent.com/argoproj/argo-cd/st
 
 curl -L -k https://raw.githubusercontent.com/argoproj/argo-cd/stable/manifests/install.yaml -o argocd.yaml
 
+# auth password secret
+kubectl -n argocd get secrets argocd-redis -ojsonpath="{.data.auth}" | base64 -d
+
 # expose argocd-server
 kubectl port-forward svc/argocd-server -n argocd 8080:443
 ```
