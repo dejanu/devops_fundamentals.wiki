@@ -45,3 +45,4 @@ curl -L -k https://raw.githubusercontent.com/argoproj/argo-cd/stable/manifests/i
 # expose argocd-server
 kubectl port-forward svc/argocd-server -n argocd 8080:443
 ```
+* Install argocd [CLI](https://argo-cd.readthedocs.io/en/stable/cli_installation/)
