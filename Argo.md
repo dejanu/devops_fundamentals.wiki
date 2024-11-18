@@ -31,6 +31,7 @@ curl -L -k  https://github.com/argoproj/argo-workflows/releases/download/v3.5.12
 kubectl -n argo get services -o wide | grep argo-argo-workflows-server
 kubectl -n argo port-forward --address 0.0.0.0 svc/argo-server 2746:2746 > /dev/null &
 ```
+* Whenever you define a `Workflow`, you must define at least one (but usually more than one) `template` to run. A `template` (lower-case) is a task within a `Workflow`
 
 ### Argo CD
 
