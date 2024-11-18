@@ -1,0 +1,31 @@
+# Products
+
+* Argo CD
+* Argo Workflows
+* Argo Rollouts
+* Argo Events
+
+## Argo Workflows
+
+* workflow execution engine
+
+* Install
+```bash
+kubectl create ns argo
+
+# installing argo-server and wrokflow-controller
+kubectl apply -n argo -f https://github.com/argoproj/argo-workflows/releases/download/v3.5.12/install.yaml
+
+curl -L -k  https://github.com/argoproj/argo-workflows/releases/download/v3.5.12/install.yaml  -o workflow.yaml
+
+# expose argo-server
+kubectl -n argo port-forward --address 0.0.0.0 svc/argo-server 2746:2746 > /dev/null &
+```
+
+### Argo CD
+
+* Install
+```bash
+kubectl create namespace argocd
+kubectl apply -n argocd -f https://raw.githubusercontent.com/argoproj/argo-cd/stable/manifests/install.yaml
+```
